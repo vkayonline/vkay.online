@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&display=swap');
+@import "tailwindcss";
+
+/* ── Fade in on load ───────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+/* ── Illustration float ────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Typewriter heading ────────────────────────────────────── */
+
+/* "Under Construction" = 18 chars; Courier Prime is monospace so 1ch = 1 char */
+@keyframes typing {
+  from { width: 0; }
+  to   { width: 18ch; }
+}
+
+@keyframes blink {
+  0%, 100% { border-color: currentColor; }
+  50%       { border-color: transparent; }
+}
+
+.typewriter {
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-right: 2.5px solid;
+  animation:
+    typing 1.6s steps(18, end) 0.9s forwards,
+    blink  0.75s step-end infinite;
+}
+
+body {
+  margin: 0;
+}
